@@ -1,22 +1,33 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import { Navbar, Hero, AttributeTicker, Skills, Projects, Architecture, Experience, Contact, Footer } from "./components/Portfolio";
+import { MotionConfig } from "motion/react";
+import { Contact } from "./components/Contact";
+import { Footer } from "./components/Footer";
+import { Freelance } from "./components/Freelance";
+import { Header } from "./components/Header";
+import { Intro } from "./components/Intro";
+import { Projects } from "./components/Projects";
+import { Skills } from "./components/Skills";
+import { Systems } from "./components/Systems";
+import { Work } from "./components/Work";
+import { Writing } from "./components/Writing";
+import { ThemeProvider } from "./lib/theme";
 
 export default function App() {
   return (
-    <main className="relative selection:bg-brand-red selection:text-white">
-      <Navbar />
-      <Hero />
-      <AttributeTicker />
-      <Skills />
-      <Projects />
-      <Architecture />
-      <Experience />
-      <Contact />
-      <Footer />
-    </main>
+    <ThemeProvider>
+      <MotionConfig reducedMotion="user">
+        <Header />
+        <main>
+          <Intro />
+          <Systems />
+          <Work />
+          <Projects />
+          <Writing />
+          <Freelance />
+          <Skills />
+          <Contact />
+        </main>
+        <Footer />
+      </MotionConfig>
+    </ThemeProvider>
   );
 }

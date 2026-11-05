@@ -1,28 +1,28 @@
+# indrasenareddy.vercel.app
 
+My personal site. React + Vite + Tailwind CSS v4, no backend. The contact form sends through EmailJS.
 
-# Run and deploy the application
+## Running it
 
-This repository contains everything you need to run the app locally.
+```bash
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # outputs to dist/
+```
 
-## Run Locally
+## Editing content
 
-**Prerequisites:** Node.js
+Almost everything on the page (experience, projects, skills, links) lives in [`src/data.ts`](src/data.ts),
+so updating the site usually means editing that one file. The résumé PDF and portrait are in `src/assets/`.
 
+The 3D architecture diagrams are described as plain data in [`src/systems.ts`](src/systems.ts): nodes with a
+position on the floor, edges between them, and the steps that walk through each flow. They're rendered with
+react-three-fiber, and that code is lazy-loaded only when the Systems section scrolls into view.
 
+Colours are CSS variables at the top of [`src/index.css`](src/index.css); the dark theme just swaps them.
 
-1. Install dependencies:
-   `npm install`
-2. Run the app:
-   `npm run dev`
+## Contact
 
----
-
-## Author / Contact
-
-**Indra Sena Reddy**
-Python Full Stack Developer
-
-* **GitHub:** [github.com/Indrasenareddy](https://github.com/indrareddy93)
-* **LinkedIn:** [linkedin.com/in/Indrasenareddy](https://www.linkedin.com/in/indra-sena-reddy-balapanuru-294414258/)
-* **Email:** indrasenareddy279@gmail.com
-* **mobile number:** 6301320414
+Balapanuru Indra Sena Reddy · [indrasenareddy279@gmail.com](mailto:indrasenareddy279@gmail.com) ·
+[LinkedIn](https://www.linkedin.com/in/balapanuru-indrasena/) ·
+[GitHub](https://github.com/indrareddy93) · [Substack](https://indrasenareddy1.substack.com/)

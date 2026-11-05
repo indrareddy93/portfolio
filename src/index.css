@@ -1,36 +1,230 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@700;800&family=JetBrains+Mono&display=swap');
-
 @import "tailwindcss";
 
-@theme {
-  --color-brand-red: #DC2626; /* red-600 */
-  --color-brand-red-dark: #B91C1C; /* red-700 */
-  --color-brand-red-light: #FEE2E2; /* red-100 */
-  --color-brand-red-xlight: #FEF2F2; /* red-50 */
-  --color-brand-green: #16A34A; /* green-600 */
-  --color-brand-green-light: #DCFCE7; /* green-100 */
-  --color-brand-white: #FFFFFF;
-  --color-brand-black: #000000;
-  --color-brand-gray: #F3F4F6; /* gray-100 */
-  
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Outfit", sans-serif;
-  --font-mono: "JetBrains Mono", monospace;
+/* Colours live in plain CSS variables so the dark theme is just a swap. */
+:root {
+  --paper: #f5f3ee;
+  --paper-2: #ece9e1;
+  --ink: #1c1b19;
+  --ink-2: #4a4843;
+  --muted: #7a776f;
+  --rule: #dedad0;
+  --accent: #2f5d50;
+  --accent-soft: #dce6e1;
+  --danger: #a3322a;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #151514;
+    --paper-2: #1e1e1c;
+    --ink: #ecebe6;
+    --ink-2: #bdbbb4;
+    --muted: #8b8981;
+    --rule: #2e2d2a;
+    --accent: #8fc1ae;
+    --accent-soft: #1f2c27;
+    --danger: #e8877f;
+  }
+}
+
+:root[data-theme="dark"] {
+  --paper: #151514;
+  --paper-2: #1e1e1c;
+  --ink: #ecebe6;
+  --ink-2: #bdbbb4;
+  --muted: #8b8981;
+  --rule: #2e2d2a;
+  --accent: #8fc1ae;
+  --accent-soft: #1f2c27;
+  --danger: #e8877f;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-rule: var(--rule);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-danger: var(--danger);
+
+  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-serif: "Newsreader", Georgia, serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
   body {
-    @apply bg-brand-white text-brand-black font-sans selection:bg-brand-red selection:text-white antialiased;
+    @apply bg-paper text-ink font-sans antialiased;
+    font-size: 16px;
+    overflow-x: clip;
+    line-height: 1.6;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: var(--paper);
+  }
+
+  a {
+    text-underline-offset: 3px;
+    text-decoration-thickness: 1px;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 2px;
   }
 }
 
-@layer components {
-  .section-padding {
-    @apply py-16 px-6 sm:px-10 lg:px-16;
-  }
-  
-  .container-width {
-    @apply max-w-7xl mx-auto;
+@utility wrap {
+  @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-10;
+}
+
+@utility link {
+  @apply underline decoration-rule hover:decoration-accent hover:text-accent transition-colors;
+}
+
+@utility eyebrow {
+  @apply inline-flex items-center gap-2.5 font-mono text-xs uppercase tracking-[0.14em] text-accent;
+  &::before {
+    content: "";
+    width: 1.25rem;
+    height: 1px;
+    background: currentColor;
   }
 }
 
+@utility card {
+  @apply rounded-2xl border border-rule bg-paper;
+}
+
+@utility card-hover {
+  @apply transition-[transform,border-color,box-shadow] duration-300;
+  &:hover {
+    transform: translateY(-3px);
+    border-color: color-mix(in srgb, var(--accent) 40%, var(--rule));
+    box-shadow: 0 24px 48px -32px rgb(0 0 0 / 0.35);
+  }
+}
+
+@utility chip {
+  @apply rounded-md bg-paper-2 px-2 py-0.5 font-mono text-xs text-ink-2;
+}
+
+@utility chip-lg {
+  @apply px-2.5 py-1 font-sans text-sm;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Faint dotted grid behind the intro, fading out towards the edges. */
+.hero-grid {
+  background-image: radial-gradient(color-mix(in srgb, var(--ink) 16%, transparent) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: radial-gradient(ellipse 70% 60% at 60% 35%, #000 20%, transparent 75%);
+}
+
+/* The 3D stage: a soft spotlight on the paper colour. */
+.stage {
+  background:
+    radial-gradient(120% 80% at 50% 0%, color-mix(in srgb, var(--accent) 7%, transparent), transparent 60%),
+    var(--paper-2);
+}
+
+/* Labels rendered by drei <Html> over the 3D nodes. */
+.node-label {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  white-space: nowrap;
+  padding: 0.3rem 0.6rem;
+  border-radius: 0.5rem;
+  border: 1px solid var(--rule);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(6px);
+  font-size: 0.72rem;
+  line-height: 1.25;
+  color: var(--ink);
+  box-shadow: 0 6px 18px -10px rgb(0 0 0 / 0.35);
+  transition:
+    opacity 0.35s,
+    transform 0.35s,
+    border-color 0.35s;
+  user-select: none;
+}
+.node-label span {
+  font-weight: 500;
+}
+.node-label small {
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+}
+.node-label.is-active {
+  border-color: var(--accent);
+  transform: translateY(-4px);
+}
+.node-label.is-dim {
+  opacity: 0.4;
+}
+.node-label:not(.is-active) small {
+  display: none;
+}
+
+.edge-label,
+.zone-label {
+  white-space: nowrap;
+  font-family: var(--font-mono);
+  font-size: 0.62rem;
+  color: var(--muted);
+  user-select: none;
+}
+.edge-label {
+  padding: 0.1rem 0.4rem;
+  border-radius: 999px;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  transition: opacity 0.35s;
+}
+.edge-label.is-dim {
+  opacity: 0.4;
+}
+.zone-label {
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+/* Small screens: only label what the current step is about. */
+@media (max-width: 767px) {
+  .node-label {
+    padding: 0.2rem 0.45rem;
+    font-size: 0.66rem;
+  }
+  .node-label.is-dim,
+  .edge-label.is-dim {
+    opacity: 0;
+  }
+  .zone-label {
+    font-size: 0.55rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
