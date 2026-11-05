@@ -8,6 +8,8 @@ This repository contains everything you need to run the app locally.
 
 **Prerequisites:** Node.js
 
+
+
 1. Install dependencies:
    `npm install`
 2. Run the app:
