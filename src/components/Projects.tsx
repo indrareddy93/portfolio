@@ -49,12 +49,13 @@ export function Projects() {
       title="Selected work"
       intro="Most of these are client systems, so the code isn't public. Where there's a live site, it's linked."
     >
-      <Reveal className="card card-hover flex flex-col p-6 sm:p-8 lg:p-10">
+      <Reveal className="card card-hover relative flex flex-col overflow-hidden p-6 sm:p-8 lg:p-10">
+        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "var(--grad)" }} />
         <Meta p={featured} />
         <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
           <div>
             <p className="eyebrow">Featured</p>
-            <h3 className="mt-3 font-serif text-[clamp(1.75rem,3.4vw,2.5rem)] leading-tight">{featured.name}</h3>
+            <h3 className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-tight tracking-tight">{featured.name}</h3>
             {featured.context && <p className="mt-2 text-sm text-muted">{featured.context}</p>}
             <p className="mt-5 leading-relaxed text-ink-2">{featured.summary}</p>
             <Stack items={featured.stack} />

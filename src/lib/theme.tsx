@@ -11,16 +11,10 @@ function storedTheme(): Theme | null {
 
 export function ThemeProvider({ children }: { children: ReactNode }) {
   const [chosen, setChosen] = useState<Theme | null>(storedTheme);
-  const [systemDark, setSystemDark] = useState(() => window.matchMedia("(prefers-color-scheme: dark)").matches);
 
-  useEffect(() => {
-    const mq = window.matchMedia("(prefers-color-scheme: dark)");
-    const onChange = (e: MediaQueryListEvent) => setSystemDark(e.matches);
-    mq.addEventListener("change", onChange);
-    return () => mq.removeEventListener("change", onChange);
-  }, []);
-
-  const dark = chosen ? chosen === "dark" : systemDark;
+  // Light-first: the site ships in the light theme unless the visitor
+  // explicitly switches to dark.
+  const dark = chosen ? chosen === "dark" : false;
 
   const toggle = () => {
     const next: Theme = dark ? "light" : "dark";

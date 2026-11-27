@@ -16,7 +16,7 @@ const topics = ["Full-time role", "Freelance project", "Something else"] as cons
 type Status = "idle" | "sending" | "sent" | "error";
 
 const field =
-  "w-full rounded-lg border border-rule bg-paper px-3.5 py-2.5 text-ink transition-colors placeholder:text-muted/70 focus:border-accent focus:outline-none";
+  "w-full rounded-lg border border-rule bg-paper-3 px-3.5 py-2.5 text-ink transition-colors placeholder:text-muted/70 focus:border-accent focus:outline-none";
 
 const channels = [
   { label: "LinkedIn", value: "Indra Sena Reddy Balapanuru", href: profile.linkedin },
@@ -122,8 +122,11 @@ export function Contact() {
                     onClick={() => setTopic(t)}
                     aria-pressed={topic === t}
                     className={`rounded-full border px-3.5 py-1.5 text-sm transition-colors ${
-                      topic === t ? "border-ink bg-ink text-paper" : "border-rule text-ink-2 hover:border-ink-2"
+                      topic === t
+                        ? "border-transparent text-white"
+                        : "border-rule text-ink-2 hover:border-rule-strong"
                     }`}
+                    style={topic === t ? { background: "var(--grad)" } : undefined}
                   >
                     {t}
                   </button>
@@ -175,7 +178,7 @@ export function Contact() {
               <button
                 type="submit"
                 disabled={status === "sending"}
-                className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform hover:-translate-y-0.5 disabled:opacity-50"
+                className="btn-primary disabled:opacity-50"
               >
                 <Send size={15} />
                 {status === "sending" ? "Sending…" : "Send message"}

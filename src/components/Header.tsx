@@ -62,7 +62,7 @@ export function Header({ page = "home" }: { page?: Page }) {
   return (
     <header
       className={`sticky top-0 z-40 transition-[background-color,border-color] duration-300 ${
-        scrolled || open ? "border-b border-rule bg-paper/85 backdrop-blur-md" : "border-b border-transparent"
+        scrolled || open ? "border-b border-rule bg-paper/80 backdrop-blur-xl" : "border-b border-transparent"
       }`}
     >
       <div className="wrap flex h-16 items-center justify-between gap-6">
@@ -71,10 +71,13 @@ export function Header({ page = "home" }: { page?: Page }) {
           onClick={() => setOpen(false)}
           className="group flex items-center gap-2.5"
         >
-          <span className="grid h-8 w-8 place-items-center rounded-lg bg-ink font-serif text-base italic text-paper transition-transform group-hover:-rotate-6">
+          <span
+            className="grid h-8 w-8 place-items-center rounded-lg text-sm font-bold text-white shadow-[0_6px_16px_-8px_var(--glow-a)] transition-transform group-hover:-rotate-6"
+            style={{ background: "var(--grad)" }}
+          >
             ir
           </span>
-          <span className="font-medium tracking-tight">{profile.name}</span>
+          <span className="font-semibold tracking-tight">{profile.name}</span>
         </a>
 
         <nav className="hidden items-center gap-1 text-sm lg:flex">
@@ -90,7 +93,7 @@ export function Header({ page = "home" }: { page?: Page }) {
               {active === l.id && (
                 <motion.span
                   layoutId="nav-pill"
-                  className="absolute inset-0 rounded-full bg-paper-2"
+                  className="absolute inset-0 rounded-full border border-rule bg-paper-2"
                   transition={{ type: "spring", stiffness: 420, damping: 36 }}
                 />
               )}
@@ -104,7 +107,8 @@ export function Header({ page = "home" }: { page?: Page }) {
             href={profile.resume}
             target="_blank"
             rel="noreferrer"
-            className="hidden rounded-full border border-rule px-4 py-1.5 text-sm transition-colors hover:border-ink sm:inline-block"
+            className="hidden rounded-full px-4 py-1.5 text-sm font-semibold text-white shadow-[0_8px_20px_-10px_var(--glow-a)] transition-transform hover:-translate-y-0.5 sm:inline-block"
+            style={{ background: "var(--grad)" }}
           >
             Résumé
           </a>
@@ -137,8 +141,8 @@ export function Header({ page = "home" }: { page?: Page }) {
       </div>
 
       <motion.div
-        style={{ scaleX: progress }}
-        className="absolute inset-x-0 bottom-[-1px] h-px origin-left bg-accent"
+        style={{ scaleX: progress, background: "var(--grad)" }}
+        className="absolute inset-x-0 bottom-[-1px] h-px origin-left"
       />
 
       <AnimatePresence>
