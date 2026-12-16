@@ -63,7 +63,7 @@ export function Writing() {
           href="/designs/"
           className="group inline-flex items-center gap-2 rounded-full border border-rule px-5 py-3 text-sm font-medium transition-colors hover:border-ink"
         >
-          See every design in 3D <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
+          See the full design series <ArrowRight size={15} className="transition-transform group-hover:translate-x-0.5" />
         </a>
       </Reveal>
     </Section>

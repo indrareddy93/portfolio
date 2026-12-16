@@ -1,4 +1,4 @@
-// Data for the 3D system diagrams. Positions are [x, z] on the floor plane.
+// Data for the system architecture diagrams. Positions are [x, y] on the diagram plane.
 
 export type NodeKind = "client" | "bucket" | "queue" | "compute" | "database" | "network" | "proxy" | "cache";
 
@@ -36,6 +36,18 @@ export const kindLabel: Record<NodeKind, string> = {
   network: "Network",
   proxy: "Proxy",
   cache: "Cache",
+};
+
+// One colour per node kind — drives both the diagram accent bars and the legend.
+export const kindColor: Record<NodeKind, string> = {
+  client: "#64748b",
+  bucket: "#0ea5e9",
+  queue: "#8b5cf6",
+  compute: "#f59e0b",
+  database: "#4f46e5",
+  network: "#6366f1",
+  proxy: "#14b8a6",
+  cache: "#eab308",
 };
 
 export const systems: System[] = [

@@ -41,23 +41,13 @@ function Hero() {
           <p className="mt-6 max-w-2xl text-[1.05rem] leading-relaxed text-ink-2">
             A series where I take a problem that only shows up in production (double bookings, SMS abuse, cache
             stampedes, double charges) and design something that holds. Each one starts with the obvious fixes and why
-            they break. Every diagram below is interactive, and the full write-ups with SQL and code are on Substack.
+            they break. Each diagram below steps through the flow, and the full write-ups with SQL and code are on Substack.
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
-            <a
-              href={profile.substack}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-medium text-paper transition-transform hover:-translate-y-0.5"
-            >
+            <a href={profile.substack} target="_blank" rel="noreferrer" className="btn-primary group">
               Read on Substack <ArrowUpRight size={15} />
             </a>
-            <a
-              href={profile.linkedin}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 rounded-full border border-rule px-5 py-3 text-sm font-medium transition-colors hover:border-ink"
-            >
+            <a href={profile.linkedin} target="_blank" rel="noreferrer" className="btn-ghost group">
               Follow on LinkedIn <ArrowUpRight size={15} />
             </a>
           </div>
@@ -113,7 +103,7 @@ function DesignArticle({ d }: { d: Design }) {
         </Reveal>
 
         <Reveal delay={0.08} className="mt-10">
-          <SystemExplorer systems={[d.system]} id={d.slug} unmountWhenFar />
+          <SystemExplorer systems={[d.system]} id={d.slug} />
         </Reveal>
 
         <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
@@ -175,19 +165,17 @@ function Closing() {
   return (
     <section className="border-t border-rule">
       <div className="wrap py-16 md:py-24">
-        <Reveal className="flex flex-col items-start justify-between gap-6 rounded-2xl bg-ink p-7 text-paper sm:p-10 md:flex-row md:items-center">
+        <Reveal className="relative flex flex-col items-start justify-between gap-6 overflow-hidden rounded-2xl border border-rule p-7 sm:p-10 md:flex-row md:items-center">
+          <div aria-hidden className="pointer-events-none absolute inset-0 -z-10 opacity-60 hero-glow" />
           <div className="max-w-xl">
             <p className="font-serif text-[clamp(1.6rem,3.4vw,2.25rem)] leading-tight">
               Need someone who thinks about the failure cases first?
             </p>
-            <p className="mt-2 text-sm opacity-70">
+            <p className="mt-2 text-sm text-ink-2">
               I'm open to full-time backend and full stack roles, and freelance work.
             </p>
           </div>
-          <a
-            href="/#contact"
-            className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-paper px-5 py-3 text-sm font-medium text-ink transition-transform hover:-translate-y-0.5"
-          >
+          <a href="/#contact" className="btn-primary group shrink-0">
             Get in touch <ArrowRight size={16} className="transition-transform group-hover:translate-x-0.5" />
           </a>
         </Reveal>

@@ -10,7 +10,7 @@ export function Systems() {
       id="systems"
       eyebrow="Systems"
       title="Some of the systems I've designed"
-      intro="These are simplified versions of real architectures from my work. Each one plays through on its own; pick a step to follow it yourself, or move your cursor over the diagram to tilt it."
+      intro="These are simplified versions of real architectures from my work. Each one plays through on its own — pick a step to follow the flow at your own pace, or hover to pause."
     >
       <Reveal>
         <SystemExplorer systems={systems} id="home" />
