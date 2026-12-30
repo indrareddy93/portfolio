@@ -1,7 +1,7 @@
 import type { System } from "./systems";
 
 // Write-ups from my "System Design, Built for Real" series on Substack, plus a
-// couple of standalone designs. Each one has a diagram the page renders in 3D.
+// couple of standalone designs. Each one has a diagram the page renders as SVG.
 
 export type Design = {
   slug: string;

@@ -2,6 +2,14 @@
   "name": "indra-portfolio",
   "private": true,
   "version": "1.0.0",
+  "description": "Portfolio of Indra Sena Reddy, Python full stack developer",
+  "homepage": "https://indrasenareddy.vercel.app/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/indrareddy93/portfolio.git"
+  },
+  "author": "Balapanuru Indra Sena Reddy",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",
@@ -22,6 +30,8 @@
   },
   "devDependencies": {
     "@types/node": "^22.14.0",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
     "prettier": "^3.9.10",
     "tailwindcss": "^4.1.14",
     "typescript": "~5.8.2",

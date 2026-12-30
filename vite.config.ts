@@ -13,8 +13,6 @@ export default defineConfig({
         designs: resolve(__dirname, "designs/index.html"),
       },
     },
-    // The three.js chunk is big, but it's lazy-loaded only when the diagrams scroll into view.
-    chunkSizeWarningLimit: 1100,
   },
   server: {
     port: 3000,

@@ -1,28 +1,59 @@
-# indrasenareddy.vercel.app
+# Indra Sena Reddy: portfolio
 
-My personal site. React + Vite + Tailwind CSS v4, no backend. The contact form sends through EmailJS.
+[![CI](https://github.com/indrareddy93/portfolio/actions/workflows/ci.yml/badge.svg)](https://github.com/indrareddy93/portfolio/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-4f46e5)](LICENSE)
 
-## Running it
+My personal site: the systems I've built, how they work, and how to reach me.
+
+**Live at [indrasenareddy.vercel.app](https://indrasenareddy.vercel.app/)**
+
+[![Home page of the portfolio](docs/preview.png)](https://indrasenareddy.vercel.app/)
+
+## What's in it
+
+- **Interactive architecture diagrams.** Step through the ingestion pipeline, the hybrid-cloud database and the image review flow. They are plain SVG, drawn from data.
+- **Design write-ups** at [`/designs/`](https://indrasenareddy.vercel.app/designs/), each with its own diagram.
+- **Light and dark themes**, set before first paint so the page doesn't flash.
+- **No backend.** The contact form sends through EmailJS, and the build is static files.
+
+**Built with** React 19, TypeScript, Vite, Tailwind CSS v4 and Motion.
+
+## Run it locally
+
+Needs Node.js 22 or later.
 
 ```bash
+git clone https://github.com/indrareddy93/portfolio.git
+cd portfolio
 npm install
-npm run dev      # http://localhost:3000
-npm run build    # outputs to dist/
+npm run dev
 ```
 
-## Editing content
+The site opens at `http://localhost:3000`.
 
-Almost everything on the page (experience, projects, skills, links) lives in [`src/data.ts`](src/data.ts),
-so updating the site usually means editing that one file. The résumé PDF and portrait are in `src/assets/`.
+| Command | What it does |
+| :-- | :-- |
+| `npm run dev` | Start the dev server |
+| `npm run build` | Build the site into `dist/` |
+| `npm run preview` | Serve the production build |
+| `npm run lint` | Check types with TypeScript |
+| `npm run format` | Format `src/` with Prettier |
 
-The 3D architecture diagrams are described as plain data in [`src/systems.ts`](src/systems.ts): nodes with a
-position on the floor, edges between them, and the steps that walk through each flow. They're rendered with
-react-three-fiber, and that code is lazy-loaded only when the Systems section scrolls into view.
+## Where things live
 
-Colours are CSS variables at the top of [`src/index.css`](src/index.css); the dark theme just swaps them.
+| To change | Edit |
+| :-- | :-- |
+| Experience, projects, skills and links | [`src/data.ts`](src/data.ts) |
+| Architecture diagrams and their steps | [`src/systems.ts`](src/systems.ts) |
+| Design write-ups | [`src/designs.ts`](src/designs.ts) |
+| Colours and themes | [`src/index.css`](src/index.css) |
+| Résumé and portrait | [`src/assets/`](src/assets/) |
+| Contact form's EmailJS IDs | [`src/components/Contact.tsx`](src/components/Contact.tsx) |
 
 ## Contact
 
-Balapanuru Indra Sena Reddy · [indrasenareddy279@gmail.com](mailto:indrasenareddy279@gmail.com) ·
-[LinkedIn](https://www.linkedin.com/in/balapanuru-indrasena/) ·
-[GitHub](https://github.com/indrareddy93) · [Substack](https://indrasenareddy1.substack.com/)
+[Email](mailto:indrasenareddy279@gmail.com) · [LinkedIn](https://www.linkedin.com/in/balapanuru-indrasena/) · [GitHub](https://github.com/indrareddy93) · [Substack](https://indrasenareddy1.substack.com/)
+
+## License
+
+The code is [MIT](LICENSE) licensed.
