@@ -75,6 +75,7 @@ export type Project = {
   period: string;
   context?: string;
   summary: string;
+  /** Projects with highlights get a large card. */
   highlights?: string[];
   stack: string[];
   url?: string;
@@ -96,6 +97,20 @@ export const projects: Project[] = [
     ],
     stack: ["Django", "DRF", "React", "PostgreSQL / Aurora", "Lambda", "SQS", "S3"],
     url: "https://www.trueread.net/",
+  },
+  {
+    name: "Utinix AI",
+    period: "In progress",
+    context: "Private enterprise knowledge platform, built on RAG",
+    summary:
+      "Internal AI assistants need the right company documents to answer from, and only the ones the person asking is allowed to see. I'm building the backend and data platform that finds them, with PostgreSQL doing the storage, the search and the queueing.",
+    highlights: [
+      "Hybrid retrieval: vector search finds passages by meaning, full-text search catches exact terms, and Reciprocal Rank Fusion merges the two into one ranked list.",
+      "Permission-aware search: PostgreSQL row-level security filters what each query can return, so access rules live in the database and not only in application code.",
+      "Documents are ingested in the background, with Postgres as the job queue. Workers claim jobs with FOR UPDATE SKIP LOCKED, so two workers never hold the same one at once.",
+      "Workers send heartbeats and failed jobs are retried. If a worker stops partway, its stale jobs are recovered and picked up again.",
+    ],
+    stack: ["FastAPI", "PostgreSQL", "pgvector", "Row-Level Security"],
   },
   {
     name: "TrueRead Supervisor",
@@ -175,6 +190,7 @@ export const skills = [
       "Materialized views",
       "Transactions & idempotency",
       "PgBouncer",
+      "pgvector & hybrid search",
       "Redis",
     ],
   },

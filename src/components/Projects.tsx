@@ -39,8 +39,37 @@ function Stack({ items }: { items: string[] }) {
   );
 }
 
+function FeaturedCard({ p }: { p: Project }) {
+  return (
+    <Reveal className="card card-hover relative flex flex-col overflow-hidden p-6 sm:p-8 lg:p-10">
+      <div aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "var(--grad)" }} />
+      <Meta p={p} />
+      <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
+        <div>
+          <p className="eyebrow">Featured</p>
+          <h3 className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-tight tracking-tight">{p.name}</h3>
+          {p.context && <p className="mt-2 text-sm text-muted">{p.context}</p>}
+          <p className="mt-5 leading-relaxed text-ink-2">{p.summary}</p>
+          <Stack items={p.stack} />
+        </div>
+        <ul className="grid gap-px self-start overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
+          {p.highlights?.map((h) => (
+            <li
+              key={h}
+              className="bg-paper p-5 text-sm leading-relaxed text-ink-2 sm:[&:last-child:nth-child(odd)]:col-span-2"
+            >
+              {h}
+            </li>
+          ))}
+        </ul>
+      </div>
+    </Reveal>
+  );
+}
+
 export function Projects() {
-  const [featured, ...rest] = projects;
+  const featured = projects.filter((p) => p.highlights);
+  const rest = projects.filter((p) => !p.highlights);
 
   return (
     <Section
@@ -49,31 +78,11 @@ export function Projects() {
       title="Selected work"
       intro="Most of these are client systems, so the code isn't public. Where there's a live site, it's linked."
     >
-      <Reveal className="card card-hover relative flex flex-col overflow-hidden p-6 sm:p-8 lg:p-10">
-        <div aria-hidden className="absolute inset-x-0 top-0 h-[3px]" style={{ background: "var(--grad)" }} />
-        <Meta p={featured} />
-        <div className="mt-5 grid gap-8 lg:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] lg:gap-12">
-          <div>
-            <p className="eyebrow">Featured</p>
-            <h3 className="mt-3 text-[clamp(1.75rem,3.4vw,2.5rem)] font-bold leading-tight tracking-tight">{featured.name}</h3>
-            {featured.context && <p className="mt-2 text-sm text-muted">{featured.context}</p>}
-            <p className="mt-5 leading-relaxed text-ink-2">{featured.summary}</p>
-            <Stack items={featured.stack} />
-          </div>
-          {featured.highlights && (
-            <ul className="grid gap-px self-start overflow-hidden rounded-xl border border-rule bg-rule sm:grid-cols-2">
-              {featured.highlights.map((h) => (
-                <li
-                  key={h}
-                  className="bg-paper p-5 text-sm leading-relaxed text-ink-2 sm:[&:last-child:nth-child(odd)]:col-span-2"
-                >
-                  {h}
-                </li>
-              ))}
-            </ul>
-          )}
-        </div>
-      </Reveal>
+      <div className="grid gap-4">
+        {featured.map((p) => (
+          <FeaturedCard key={p.name} p={p} />
+        ))}
+      </div>
 
       <div className="mt-4 grid gap-4 md:grid-cols-2">
         {rest.map((p, i) => (

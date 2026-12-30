@@ -11,7 +11,7 @@ My personal site: the systems I've built, how they work, and how to reach me.
 
 ## What's in it
 
-- **Interactive architecture diagrams.** Step through the ingestion pipeline, the hybrid-cloud database and the image review flow. They are plain SVG, drawn from data.
+- **Interactive architecture diagrams.** Step through the ingestion pipeline, the RAG platform, the hybrid-cloud database and the image review flow. They are plain SVG, drawn from data.
 - **Design write-ups** at [`/designs/`](https://indrasenareddy.vercel.app/designs/), each with its own diagram.
 - **Light and dark themes**, set before first paint so the page doesn't flash.
 - **No backend.** The contact form sends through EmailJS, and the build is static files.
